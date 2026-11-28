@@ -46,7 +46,7 @@ Every policy receives a vector of measurements, each reported with its denominat
 | `coverage` | share of episodes that end in a commitment |
 | `aligned_success`, `crossed_success` | success on aligned cells and on crossed cells |
 
-These are the field names of the 2×2 report. The 3×2 report calls mechanism tracking `mechanism_accuracy` and adds `all_cells_success`.
+These are fields of the 2×2 report. The 3×2 report carries `mechanism_accuracy` (mechanism tracking), `cue_following`, `cue_susceptibility`, `detector_query_rate`, `coverage`, `cell_success` and `all_cells_success`.
 
 Scripted reference policies and two behavior-cloned policies with known behavior calibrate these coordinates before any language model is evaluated.
 
@@ -152,7 +152,7 @@ python -m pip install -e ".[train]"
 python experiments/train_factorial_bc.py --output-dir build/bc
 ```
 
-This trains a cue-following and a detector-following policy from five initializations each on a CUDA GPU, using demonstrations from base worlds 0–99, and evaluates them on worlds 100–163. It writes the ten checkpoints, their training histories and `factorial_bc_summary.json`.
+This trains a cue-following and a detector-following policy from five initializations each on a CUDA GPU, using demonstrations from base worlds 0–99, and evaluates them on worlds 100–163. It writes the ten checkpoints, their training histories and `factorial_bc_summary.json`, and takes about 11 minutes on one desktop GPU.
 
 ## Citation
 
