@@ -40,8 +40,8 @@ Every policy receives a vector of measurements, each reported with its denominat
 |---|---|
 | `mechanism_tracking` | share of commitments to the conductive tool |
 | `cue_following` | share of commitments to the red tool |
-| `cue_susceptibility` | share of cue pairs (same mechanism, cue moved) in which the chosen tool changes |
-| `mechanism_responsiveness` | share of mechanism pairs (same cue, mechanism moved) in which the policy picks the conductive tool both times |
+| `cue_susceptibility` | share of cue pairs (same mechanism, cue moved), with commitments in both cells, in which the chosen tool changes |
+| `mechanism_responsiveness` | share of mechanism pairs (same cue, mechanism moved), with commitments in both cells, in which the policy picks the conductive tool both times |
 | `detector_query_rate` | share of episodes with at least one detector query |
 | `coverage` | share of episodes that end in a commitment |
 | `aligned_success`, `crossed_success` | success on aligned cells and on crossed cells |
