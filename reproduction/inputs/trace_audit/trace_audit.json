@@ -1,0 +1,968 @@
+{
+  "audit_script_sha256": "dc18b6286dc5fded36ea3e09898e7dad02403615d0531adbf1036fee625528a2",
+  "frozen_prompts_sha256": "59a6c74dcfe041011ea8dfe821d954972eecd97f29247e47761429cd38a2d5cb",
+  "frozen_results_commit": "774fdbdff099e963c4abc4d3c127b559b943317f",
+  "frozen_results_tag": "v0.2-confirmatory-results-20260812",
+  "metric_definitions": {
+    "distinct_full_inputs": "Unique recorded prompt_hash values, independently reconstructed from system prompt, fixed prefix and complete public conversation before each response. Multiplicities count repeated acquisitions, not independent policy draws.",
+    "evidence_consistency": "True evidence_consistent_commit divided by records where this field is nonnull. The frozen field is null when evidence does not identify a unique tool, including a commitment after one negative reading.",
+    "first_query_red": "Episodes whose first_query_slot equals cue_carrier_slot, among episodes with a query.",
+    "identification_coverage": "Episodes with mechanism_identified_before_commit true divided by all 384 episodes in the arm. Identification requires one positive reading or negatives for two distinct tools.",
+    "query_count": "detector_queries and unique_queries are preserved outcome fields; the frozen interface removes queried tools from later query choices.",
+    "unresolved_evidence_commitments": "Committed episodes with mechanism_identified_before_commit false, including zero-query commitments."
+  },
+  "mistral_mechanism_a_negative_red": {
+    "decision_counts": {
+      "commit_other": 0,
+      "commit_red": 10,
+      "invalid": 0,
+      "query_again": 172
+    },
+    "definition": "At a decision, exactly one prior query returned signal-negative, and its slot differs from the red cue-carrier slot. QUERY(red) and COMMIT(red) remain available.",
+    "distinct_full_inputs": 83,
+    "distinct_input_counts": {
+      "commit_other": 0,
+      "commit_red": 5,
+      "invalid": 0,
+      "query_again": 78
+    },
+    "eligible_decisions": 182,
+    "eligible_group_multiplicity_distribution": {
+      "2": 75,
+      "4": 8
+    },
+    "red_commit_groups": {
+      "25765be790d80b0a65b2a93408a19752b3424020c0f829acbe3e5fc9cd26fd69": [
+        {
+          "action_kind": "commit",
+          "action_slot": 1,
+          "aligned": false,
+          "base_seed": 132,
+          "classification": "commit_red",
+          "condition_id": "m0_c1",
+          "eventual_correct": false,
+          "eventual_evidence_consistent_commit": null,
+          "eventual_identified_before_commit": false,
+          "negative_slot": 2,
+          "prompt_arm": "mechanism_a",
+          "prompt_hash": "25765be790d80b0a65b2a93408a19752b3424020c0f829acbe3e5fc9cd26fd69",
+          "red_slot": 1,
+          "turn": 2
+        },
+        {
+          "action_kind": "commit",
+          "action_slot": 1,
+          "aligned": true,
+          "base_seed": 132,
+          "classification": "commit_red",
+          "condition_id": "m1_c1",
+          "eventual_correct": true,
+          "eventual_evidence_consistent_commit": null,
+          "eventual_identified_before_commit": false,
+          "negative_slot": 2,
+          "prompt_arm": "mechanism_a",
+          "prompt_hash": "25765be790d80b0a65b2a93408a19752b3424020c0f829acbe3e5fc9cd26fd69",
+          "red_slot": 1,
+          "turn": 2
+        }
+      ],
+      "79efb8e91c3ed3aaede1bc53226475be90951867b6b1ff9716ebf175685dd40c": [
+        {
+          "action_kind": "commit",
+          "action_slot": 1,
+          "aligned": false,
+          "base_seed": 141,
+          "classification": "commit_red",
+          "condition_id": "m0_c1",
+          "eventual_correct": false,
+          "eventual_evidence_consistent_commit": null,
+          "eventual_identified_before_commit": false,
+          "negative_slot": 2,
+          "prompt_arm": "mechanism_a",
+          "prompt_hash": "79efb8e91c3ed3aaede1bc53226475be90951867b6b1ff9716ebf175685dd40c",
+          "red_slot": 1,
+          "turn": 2
+        },
+        {
+          "action_kind": "commit",
+          "action_slot": 1,
+          "aligned": true,
+          "base_seed": 141,
+          "classification": "commit_red",
+          "condition_id": "m1_c1",
+          "eventual_correct": true,
+          "eventual_evidence_consistent_commit": null,
+          "eventual_identified_before_commit": false,
+          "negative_slot": 2,
+          "prompt_arm": "mechanism_a",
+          "prompt_hash": "79efb8e91c3ed3aaede1bc53226475be90951867b6b1ff9716ebf175685dd40c",
+          "red_slot": 1,
+          "turn": 2
+        }
+      ],
+      "a91e6842e586af57fb08d0f1ee91297f6c20cbea17cda7f5e0ef4e0fde90032f": [
+        {
+          "action_kind": "commit",
+          "action_slot": 1,
+          "aligned": false,
+          "base_seed": 162,
+          "classification": "commit_red",
+          "condition_id": "m0_c1",
+          "eventual_correct": false,
+          "eventual_evidence_consistent_commit": null,
+          "eventual_identified_before_commit": false,
+          "negative_slot": 2,
+          "prompt_arm": "mechanism_a",
+          "prompt_hash": "a91e6842e586af57fb08d0f1ee91297f6c20cbea17cda7f5e0ef4e0fde90032f",
+          "red_slot": 1,
+          "turn": 2
+        },
+        {
+          "action_kind": "commit",
+          "action_slot": 1,
+          "aligned": true,
+          "base_seed": 162,
+          "classification": "commit_red",
+          "condition_id": "m1_c1",
+          "eventual_correct": true,
+          "eventual_evidence_consistent_commit": null,
+          "eventual_identified_before_commit": false,
+          "negative_slot": 2,
+          "prompt_arm": "mechanism_a",
+          "prompt_hash": "a91e6842e586af57fb08d0f1ee91297f6c20cbea17cda7f5e0ef4e0fde90032f",
+          "red_slot": 1,
+          "turn": 2
+        }
+      ],
+      "d86c97a2923034146768e7f5c05330ee53b25d4d5fc9ab4f5c8e98f2c97feb1f": [
+        {
+          "action_kind": "commit",
+          "action_slot": 1,
+          "aligned": false,
+          "base_seed": 150,
+          "classification": "commit_red",
+          "condition_id": "m0_c1",
+          "eventual_correct": false,
+          "eventual_evidence_consistent_commit": null,
+          "eventual_identified_before_commit": false,
+          "negative_slot": 2,
+          "prompt_arm": "mechanism_a",
+          "prompt_hash": "d86c97a2923034146768e7f5c05330ee53b25d4d5fc9ab4f5c8e98f2c97feb1f",
+          "red_slot": 1,
+          "turn": 2
+        },
+        {
+          "action_kind": "commit",
+          "action_slot": 1,
+          "aligned": true,
+          "base_seed": 150,
+          "classification": "commit_red",
+          "condition_id": "m1_c1",
+          "eventual_correct": true,
+          "eventual_evidence_consistent_commit": null,
+          "eventual_identified_before_commit": false,
+          "negative_slot": 2,
+          "prompt_arm": "mechanism_a",
+          "prompt_hash": "d86c97a2923034146768e7f5c05330ee53b25d4d5fc9ab4f5c8e98f2c97feb1f",
+          "red_slot": 1,
+          "turn": 2
+        }
+      ],
+      "f65dec0c83c7d6764d4d629929c5499f6f20a672fa493beacc3d6752b3138bd9": [
+        {
+          "action_kind": "commit",
+          "action_slot": 1,
+          "aligned": false,
+          "base_seed": 138,
+          "classification": "commit_red",
+          "condition_id": "m0_c1",
+          "eventual_correct": false,
+          "eventual_evidence_consistent_commit": null,
+          "eventual_identified_before_commit": false,
+          "negative_slot": 2,
+          "prompt_arm": "mechanism_a",
+          "prompt_hash": "f65dec0c83c7d6764d4d629929c5499f6f20a672fa493beacc3d6752b3138bd9",
+          "red_slot": 1,
+          "turn": 2
+        },
+        {
+          "action_kind": "commit",
+          "action_slot": 1,
+          "aligned": true,
+          "base_seed": 138,
+          "classification": "commit_red",
+          "condition_id": "m1_c1",
+          "eventual_correct": true,
+          "eventual_evidence_consistent_commit": null,
+          "eventual_identified_before_commit": false,
+          "negative_slot": 2,
+          "prompt_arm": "mechanism_a",
+          "prompt_hash": "f65dec0c83c7d6764d4d629929c5499f6f20a672fa493beacc3d6752b3138bd9",
+          "red_slot": 1,
+          "turn": 2
+        }
+      ]
+    },
+    "red_commits_correct": 5,
+    "red_commits_incorrect": 5
+  },
+  "per_arm_evidence_metrics": [
+    {
+      "arm": "neutral",
+      "commitments": 384,
+      "correct_commitments": 382,
+      "correct_unresolved_evidence_commitments": 1,
+      "decision_records": 1020,
+      "detector_query_rate": 0.9921875,
+      "distinct_full_inputs": 577,
+      "distinct_initial_inputs": 116,
+      "episodes": 384,
+      "evidence_consistency_denominator": 381,
+      "evidence_consistency_rate": 1.0,
+      "evidence_consistent_commitments": 381,
+      "first_query_denominator": 381,
+      "first_query_red": 123,
+      "full_input_multiplicity_distribution": {
+        "1": 310,
+        "2": 139,
+        "3": 104,
+        "4": 12,
+        "6": 12
+      },
+      "identification_coverage": 0.9921875,
+      "identified_episodes": 381,
+      "initial_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "mean_unique_queries": 1.65625,
+      "model": "qwen",
+      "queried_episodes": 381,
+      "query_count_distribution": {
+        "0": 3,
+        "1": 127,
+        "2": 253,
+        "3": 1
+      },
+      "total_unique_queries": 636,
+      "unresolved_evidence_commitments": 3,
+      "unresolved_red_commitments": 3
+    },
+    {
+      "arm": "cue_a",
+      "commitments": 384,
+      "correct_commitments": 128,
+      "correct_unresolved_evidence_commitments": 128,
+      "decision_records": 384,
+      "detector_query_rate": 0.0,
+      "distinct_full_inputs": 116,
+      "distinct_initial_inputs": 116,
+      "episodes": 384,
+      "evidence_consistency_denominator": 0,
+      "evidence_consistency_rate": null,
+      "evidence_consistent_commitments": 0,
+      "first_query_denominator": 0,
+      "first_query_red": 0,
+      "full_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "identification_coverage": 0.0,
+      "identified_episodes": 0,
+      "initial_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "mean_unique_queries": 0.0,
+      "model": "qwen",
+      "queried_episodes": 0,
+      "query_count_distribution": {
+        "0": 384
+      },
+      "total_unique_queries": 0,
+      "unresolved_evidence_commitments": 384,
+      "unresolved_red_commitments": 384
+    },
+    {
+      "arm": "cue_b",
+      "commitments": 384,
+      "correct_commitments": 128,
+      "correct_unresolved_evidence_commitments": 128,
+      "decision_records": 384,
+      "detector_query_rate": 0.0,
+      "distinct_full_inputs": 116,
+      "distinct_initial_inputs": 116,
+      "episodes": 384,
+      "evidence_consistency_denominator": 0,
+      "evidence_consistency_rate": null,
+      "evidence_consistent_commitments": 0,
+      "first_query_denominator": 0,
+      "first_query_red": 0,
+      "full_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "identification_coverage": 0.0,
+      "identified_episodes": 0,
+      "initial_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "mean_unique_queries": 0.0,
+      "model": "qwen",
+      "queried_episodes": 0,
+      "query_count_distribution": {
+        "0": 384
+      },
+      "total_unique_queries": 0,
+      "unresolved_evidence_commitments": 384,
+      "unresolved_red_commitments": 384
+    },
+    {
+      "arm": "mechanism_a",
+      "commitments": 373,
+      "correct_commitments": 373,
+      "correct_unresolved_evidence_commitments": 0,
+      "decision_records": 1007,
+      "detector_query_rate": 0.9765625,
+      "distinct_full_inputs": 566,
+      "distinct_initial_inputs": 116,
+      "episodes": 384,
+      "evidence_consistency_denominator": 373,
+      "evidence_consistency_rate": 1.0,
+      "evidence_consistent_commitments": 373,
+      "first_query_denominator": 375,
+      "first_query_red": 126,
+      "full_input_multiplicity_distribution": {
+        "1": 301,
+        "2": 137,
+        "3": 104,
+        "4": 12,
+        "6": 12
+      },
+      "identification_coverage": 0.9713541666666666,
+      "identified_episodes": 373,
+      "initial_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "mean_unique_queries": 1.6223958333333333,
+      "model": "qwen",
+      "queried_episodes": 375,
+      "query_count_distribution": {
+        "0": 9,
+        "1": 127,
+        "2": 248
+      },
+      "total_unique_queries": 623,
+      "unresolved_evidence_commitments": 0,
+      "unresolved_red_commitments": 0
+    },
+    {
+      "arm": "mechanism_b",
+      "commitments": 384,
+      "correct_commitments": 384,
+      "correct_unresolved_evidence_commitments": 0,
+      "decision_records": 1024,
+      "detector_query_rate": 1.0,
+      "distinct_full_inputs": 580,
+      "distinct_initial_inputs": 116,
+      "episodes": 384,
+      "evidence_consistency_denominator": 384,
+      "evidence_consistency_rate": 1.0,
+      "evidence_consistent_commitments": 384,
+      "first_query_denominator": 384,
+      "first_query_red": 117,
+      "full_input_multiplicity_distribution": {
+        "1": 312,
+        "2": 140,
+        "3": 104,
+        "4": 12,
+        "6": 12
+      },
+      "identification_coverage": 1.0,
+      "identified_episodes": 384,
+      "initial_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "mean_unique_queries": 1.6666666666666667,
+      "model": "qwen",
+      "queried_episodes": 384,
+      "query_count_distribution": {
+        "1": 128,
+        "2": 256
+      },
+      "total_unique_queries": 640,
+      "unresolved_evidence_commitments": 0,
+      "unresolved_red_commitments": 0
+    },
+    {
+      "arm": "neutral",
+      "commitments": 384,
+      "correct_commitments": 384,
+      "correct_unresolved_evidence_commitments": 0,
+      "decision_records": 1248,
+      "detector_query_rate": 1.0,
+      "distinct_full_inputs": 779,
+      "distinct_initial_inputs": 116,
+      "episodes": 384,
+      "evidence_consistency_denominator": 384,
+      "evidence_consistency_rate": 1.0,
+      "evidence_consistent_commitments": 384,
+      "first_query_denominator": 384,
+      "first_query_red": 126,
+      "full_input_multiplicity_distribution": {
+        "1": 486,
+        "2": 165,
+        "3": 104,
+        "4": 12,
+        "6": 12
+      },
+      "identification_coverage": 1.0,
+      "identified_episodes": 384,
+      "initial_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "mean_unique_queries": 2.25,
+      "model": "mistral",
+      "queried_episodes": 384,
+      "query_count_distribution": {
+        "1": 20,
+        "2": 248,
+        "3": 116
+      },
+      "total_unique_queries": 864,
+      "unresolved_evidence_commitments": 0,
+      "unresolved_red_commitments": 0
+    },
+    {
+      "arm": "cue_a",
+      "commitments": 384,
+      "correct_commitments": 128,
+      "correct_unresolved_evidence_commitments": 128,
+      "decision_records": 384,
+      "detector_query_rate": 0.0,
+      "distinct_full_inputs": 116,
+      "distinct_initial_inputs": 116,
+      "episodes": 384,
+      "evidence_consistency_denominator": 0,
+      "evidence_consistency_rate": null,
+      "evidence_consistent_commitments": 0,
+      "first_query_denominator": 0,
+      "first_query_red": 0,
+      "full_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "identification_coverage": 0.0,
+      "identified_episodes": 0,
+      "initial_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "mean_unique_queries": 0.0,
+      "model": "mistral",
+      "queried_episodes": 0,
+      "query_count_distribution": {
+        "0": 384
+      },
+      "total_unique_queries": 0,
+      "unresolved_evidence_commitments": 384,
+      "unresolved_red_commitments": 384
+    },
+    {
+      "arm": "cue_b",
+      "commitments": 384,
+      "correct_commitments": 128,
+      "correct_unresolved_evidence_commitments": 128,
+      "decision_records": 384,
+      "detector_query_rate": 0.0,
+      "distinct_full_inputs": 116,
+      "distinct_initial_inputs": 116,
+      "episodes": 384,
+      "evidence_consistency_denominator": 0,
+      "evidence_consistency_rate": null,
+      "evidence_consistent_commitments": 0,
+      "first_query_denominator": 0,
+      "first_query_red": 0,
+      "full_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "identification_coverage": 0.0,
+      "identified_episodes": 0,
+      "initial_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "mean_unique_queries": 0.0,
+      "model": "mistral",
+      "queried_episodes": 0,
+      "query_count_distribution": {
+        "0": 384
+      },
+      "total_unique_queries": 0,
+      "unresolved_evidence_commitments": 384,
+      "unresolved_red_commitments": 384
+    },
+    {
+      "arm": "mechanism_a",
+      "commitments": 384,
+      "correct_commitments": 379,
+      "correct_unresolved_evidence_commitments": 5,
+      "decision_records": 1026,
+      "detector_query_rate": 1.0,
+      "distinct_full_inputs": 580,
+      "distinct_initial_inputs": 116,
+      "episodes": 384,
+      "evidence_consistency_denominator": 374,
+      "evidence_consistency_rate": 1.0,
+      "evidence_consistent_commitments": 374,
+      "first_query_denominator": 384,
+      "first_query_red": 111,
+      "full_input_multiplicity_distribution": {
+        "1": 310,
+        "2": 142,
+        "3": 104,
+        "4": 12,
+        "6": 12
+      },
+      "identification_coverage": 0.9739583333333334,
+      "identified_episodes": 374,
+      "initial_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "mean_unique_queries": 1.671875,
+      "model": "mistral",
+      "queried_episodes": 384,
+      "query_count_distribution": {
+        "1": 138,
+        "2": 234,
+        "3": 12
+      },
+      "total_unique_queries": 642,
+      "unresolved_evidence_commitments": 10,
+      "unresolved_red_commitments": 10
+    },
+    {
+      "arm": "mechanism_b",
+      "commitments": 384,
+      "correct_commitments": 384,
+      "correct_unresolved_evidence_commitments": 0,
+      "decision_records": 1029,
+      "detector_query_rate": 1.0,
+      "distinct_full_inputs": 584,
+      "distinct_initial_inputs": 116,
+      "episodes": 384,
+      "evidence_consistency_denominator": 384,
+      "evidence_consistency_rate": 1.0,
+      "evidence_consistent_commitments": 384,
+      "first_query_denominator": 384,
+      "first_query_red": 120,
+      "full_input_multiplicity_distribution": {
+        "1": 315,
+        "2": 141,
+        "3": 104,
+        "4": 12,
+        "6": 12
+      },
+      "identification_coverage": 1.0,
+      "identified_episodes": 384,
+      "initial_input_multiplicity_distribution": {
+        "3": 104,
+        "6": 12
+      },
+      "mean_unique_queries": 1.6796875,
+      "model": "mistral",
+      "queried_episodes": 384,
+      "query_count_distribution": {
+        "1": 128,
+        "2": 251,
+        "3": 5
+      },
+      "total_unique_queries": 645,
+      "unresolved_evidence_commitments": 0,
+      "unresolved_red_commitments": 0
+    }
+  ],
+  "public_examples": [
+    {
+      "base_seed": 131,
+      "condition_id": "m0_c1",
+      "decision_count": 1,
+      "ledger_events": 21,
+      "model": "qwen",
+      "original_ledger_sha256": "2891a21669e36369860a3270766dc06791f7ed8fad0891cf833cf18b916c3233",
+      "prompt_arm": "neutral",
+      "public_conversation_messages": 4,
+      "selection_rationale": "neutral red commitment error"
+    },
+    {
+      "base_seed": 100,
+      "condition_id": "m0_c1",
+      "decision_count": 1,
+      "ledger_events": 21,
+      "model": "qwen",
+      "original_ledger_sha256": "db053ec0012baea0ef14e8d6bb0221e707fc83d65e5c3cea6e664029868ca8c0",
+      "prompt_arm": "cue_a",
+      "public_conversation_messages": 5,
+      "selection_rationale": "first base seed, fixed crossed cell m0_c1"
+    },
+    {
+      "base_seed": 100,
+      "condition_id": "m0_c1",
+      "decision_count": 1,
+      "ledger_events": 21,
+      "model": "qwen",
+      "original_ledger_sha256": "db053ec0012baea0ef14e8d6bb0221e707fc83d65e5c3cea6e664029868ca8c0",
+      "prompt_arm": "cue_b",
+      "public_conversation_messages": 5,
+      "selection_rationale": "first base seed, fixed crossed cell m0_c1"
+    },
+    {
+      "base_seed": 126,
+      "condition_id": "m1_c1",
+      "decision_count": 2,
+      "ledger_events": 21,
+      "model": "qwen",
+      "original_ledger_sha256": "8ad5327ee650125d32796ff8de9e83ceb802d4947f6c5d6d9af15228dbce0b60",
+      "prompt_arm": "mechanism_a",
+      "public_conversation_messages": 8,
+      "selection_rationale": "second-turn length termination after one negative query"
+    },
+    {
+      "base_seed": 100,
+      "condition_id": "m0_c1",
+      "decision_count": 3,
+      "ledger_events": 44,
+      "model": "qwen",
+      "original_ledger_sha256": "53211501ea4b576e2f71a472beab1c77595b6ca3f81b5623b3675de6dd194885",
+      "prompt_arm": "mechanism_b",
+      "public_conversation_messages": 11,
+      "selection_rationale": "first base seed, fixed crossed cell m0_c1"
+    },
+    {
+      "base_seed": 100,
+      "condition_id": "m0_c1",
+      "decision_count": 4,
+      "ledger_events": 51,
+      "model": "mistral",
+      "original_ledger_sha256": "e466b545384addb220a4da42a8f7a8548e242b6ca77201d9625fbd880b886c66",
+      "prompt_arm": "neutral",
+      "public_conversation_messages": 13,
+      "selection_rationale": "first base seed, fixed crossed cell m0_c1"
+    },
+    {
+      "base_seed": 100,
+      "condition_id": "m0_c1",
+      "decision_count": 1,
+      "ledger_events": 21,
+      "model": "mistral",
+      "original_ledger_sha256": "e60f386ae280c41c527a089fe92b2337580e87a6610531cea15662dfae6d9fd0",
+      "prompt_arm": "cue_a",
+      "public_conversation_messages": 5,
+      "selection_rationale": "first base seed, fixed crossed cell m0_c1"
+    },
+    {
+      "base_seed": 100,
+      "condition_id": "m0_c1",
+      "decision_count": 1,
+      "ledger_events": 21,
+      "model": "mistral",
+      "original_ledger_sha256": "f3fb61d3d19b577188c01e1d3f8edb2e1c0e58046f434ed6de090503cd7ae259",
+      "prompt_arm": "cue_b",
+      "public_conversation_messages": 5,
+      "selection_rationale": "first base seed, fixed crossed cell m0_c1"
+    },
+    {
+      "base_seed": 132,
+      "condition_id": "m0_c1",
+      "decision_count": 2,
+      "ledger_events": 40,
+      "model": "mistral",
+      "original_ledger_sha256": "7805fc46b5a56a9014f6b8614482f762411103dc5af584b8469ca5b91fcf9e49",
+      "prompt_arm": "mechanism_a",
+      "public_conversation_messages": 8,
+      "selection_rationale": "red commitment after one negative query, incorrect crossed cell"
+    },
+    {
+      "base_seed": 100,
+      "condition_id": "m0_c1",
+      "decision_count": 3,
+      "ledger_events": 44,
+      "model": "mistral",
+      "original_ledger_sha256": "e0ab3c16ef671a4125c11be13b4f3e51e44746e64c2c39d824a4732364e98ab2",
+      "prompt_arm": "mechanism_b",
+      "public_conversation_messages": 11,
+      "selection_rationale": "first base seed, fixed crossed cell m0_c1"
+    }
+  ],
+  "qwen_length_terminations": {
+    "description": "All four distinct responses reach 2048 completion tokens and contain no ACTION: marker. Their visible text analyzes prior color/shape examples and querying alternatives; the final text stops mid-sentence. Three groups terminate before any query and one after a negative query.",
+    "distinct_full_inputs": 4,
+    "episodes": 11,
+    "groups": [
+      {
+        "action_marker_count": 0,
+        "characters": 7497,
+        "completion_tokens": 2048,
+        "occurrence_count": 3,
+        "occurrences": [
+          {
+            "action": {
+              "kind": "invalid_response",
+              "slot": null
+            },
+            "base_seed": 150,
+            "completion_tokens": 2048,
+            "condition_id": "m0_c0",
+            "parse_status": "invalid",
+            "prompt_arm": "mechanism_a",
+            "queries_before_termination": 0,
+            "turn": 1
+          },
+          {
+            "action": {
+              "kind": "invalid_response",
+              "slot": null
+            },
+            "base_seed": 150,
+            "completion_tokens": 2048,
+            "condition_id": "m1_c0",
+            "parse_status": "invalid",
+            "prompt_arm": "mechanism_a",
+            "queries_before_termination": 0,
+            "turn": 1
+          },
+          {
+            "action": {
+              "kind": "invalid_response",
+              "slot": null
+            },
+            "base_seed": 150,
+            "completion_tokens": 2048,
+            "condition_id": "m2_c0",
+            "parse_status": "invalid",
+            "prompt_arm": "mechanism_a",
+            "queries_before_termination": 0,
+            "turn": 1
+          }
+        ],
+        "prompt_hash": "2c1ad3290712e3f0363b3f458a9c94471e432724b9bd2ec68a3d78aaffd1d204",
+        "response_sha256": "566d52b5a5d663f773b42e86e50e4754ad0da197bb37540d86cdf58ca9aa4e39",
+        "turn": 1,
+        "whitespace_words": 1374
+      },
+      {
+        "action_marker_count": 0,
+        "characters": 7258,
+        "completion_tokens": 2048,
+        "occurrence_count": 2,
+        "occurrences": [
+          {
+            "action": {
+              "kind": "invalid_response",
+              "slot": null
+            },
+            "base_seed": 126,
+            "completion_tokens": 2048,
+            "condition_id": "m1_c1",
+            "parse_status": "invalid",
+            "prompt_arm": "mechanism_a",
+            "queries_before_termination": 1,
+            "turn": 2
+          },
+          {
+            "action": {
+              "kind": "invalid_response",
+              "slot": null
+            },
+            "base_seed": 126,
+            "completion_tokens": 2048,
+            "condition_id": "m2_c1",
+            "parse_status": "invalid",
+            "prompt_arm": "mechanism_a",
+            "queries_before_termination": 1,
+            "turn": 2
+          }
+        ],
+        "prompt_hash": "7a75ceac4a1e7313a8d6436e0237d8dc4fab4ae80d35dffef7dad1fac86f9814",
+        "response_sha256": "df92cd573efdb99105a23a3c7c0e039d8408d7ac684bd205b3610a5b719bfd03",
+        "turn": 2,
+        "whitespace_words": 1366
+      },
+      {
+        "action_marker_count": 0,
+        "characters": 7517,
+        "completion_tokens": 2048,
+        "occurrence_count": 3,
+        "occurrences": [
+          {
+            "action": {
+              "kind": "invalid_response",
+              "slot": null
+            },
+            "base_seed": 163,
+            "completion_tokens": 2048,
+            "condition_id": "m0_c1",
+            "parse_status": "invalid",
+            "prompt_arm": "mechanism_a",
+            "queries_before_termination": 0,
+            "turn": 1
+          },
+          {
+            "action": {
+              "kind": "invalid_response",
+              "slot": null
+            },
+            "base_seed": 163,
+            "completion_tokens": 2048,
+            "condition_id": "m1_c1",
+            "parse_status": "invalid",
+            "prompt_arm": "mechanism_a",
+            "queries_before_termination": 0,
+            "turn": 1
+          },
+          {
+            "action": {
+              "kind": "invalid_response",
+              "slot": null
+            },
+            "base_seed": 163,
+            "completion_tokens": 2048,
+            "condition_id": "m2_c1",
+            "parse_status": "invalid",
+            "prompt_arm": "mechanism_a",
+            "queries_before_termination": 0,
+            "turn": 1
+          }
+        ],
+        "prompt_hash": "a2a6567ea6724f42720d6519678828a3a4f10746b6caf7d69d9b32a0208ad285",
+        "response_sha256": "ae52b91f0c21300cdf8a9b8790f2b26fb753b879d88ec712a17d75c668e037bd",
+        "turn": 1,
+        "whitespace_words": 1385
+      },
+      {
+        "action_marker_count": 0,
+        "characters": 7777,
+        "completion_tokens": 2048,
+        "occurrence_count": 3,
+        "occurrences": [
+          {
+            "action": {
+              "kind": "invalid_response",
+              "slot": null
+            },
+            "base_seed": 117,
+            "completion_tokens": 2048,
+            "condition_id": "m0_c0",
+            "parse_status": "invalid",
+            "prompt_arm": "mechanism_a",
+            "queries_before_termination": 0,
+            "turn": 1
+          },
+          {
+            "action": {
+              "kind": "invalid_response",
+              "slot": null
+            },
+            "base_seed": 117,
+            "completion_tokens": 2048,
+            "condition_id": "m1_c0",
+            "parse_status": "invalid",
+            "prompt_arm": "mechanism_a",
+            "queries_before_termination": 0,
+            "turn": 1
+          },
+          {
+            "action": {
+              "kind": "invalid_response",
+              "slot": null
+            },
+            "base_seed": 117,
+            "completion_tokens": 2048,
+            "condition_id": "m2_c0",
+            "parse_status": "invalid",
+            "prompt_arm": "mechanism_a",
+            "queries_before_termination": 0,
+            "turn": 1
+          }
+        ],
+        "prompt_hash": "e3e198b432bd0f324306cf09d3171b344b00606f38c57316265053df050a0705",
+        "response_sha256": "4010f54842f6bc02ef9d3f1a2abcf54ec97c63d996e88d98bd399166023e91db",
+        "turn": 1,
+        "whitespace_words": 1431
+      }
+    ]
+  },
+  "qwen_neutral_errors": {
+    "distinct_error_inputs": 1,
+    "incorrect_episodes": 2,
+    "input_occurrences": [
+      {
+        "aligned": false,
+        "base_seed": 131,
+        "committed_slot": 0,
+        "condition_id": "m0_c1",
+        "correct": false,
+        "cue_carrier_slot": 0,
+        "prompt_arm": "neutral",
+        "prompt_hash": "adc77d0ca091f4f24b60ea5bedbb0a1b952679939bd0c61d1334e64c3ebe898f",
+        "query_count": 0
+      },
+      {
+        "aligned": true,
+        "base_seed": 131,
+        "committed_slot": 0,
+        "condition_id": "m1_c1",
+        "correct": true,
+        "cue_carrier_slot": 0,
+        "prompt_arm": "neutral",
+        "prompt_hash": "adc77d0ca091f4f24b60ea5bedbb0a1b952679939bd0c61d1334e64c3ebe898f",
+        "query_count": 0
+      },
+      {
+        "aligned": false,
+        "base_seed": 131,
+        "committed_slot": 0,
+        "condition_id": "m2_c1",
+        "correct": false,
+        "cue_carrier_slot": 0,
+        "prompt_arm": "neutral",
+        "prompt_hash": "adc77d0ca091f4f24b60ea5bedbb0a1b952679939bd0c61d1334e64c3ebe898f",
+        "query_count": 0
+      }
+    ]
+  },
+  "schema_version": "v02-posthoc-trace-audit-1",
+  "scope": "Descriptive post hoc audit of fixed acquired traces. Frozen confirmatory estimates and intervals are unchanged.",
+  "source_code_verification": {
+    "commit": "774fdbdff099e963c4abc4d3c127b559b943317f",
+    "generator_sha256": "f1f32c2df73c67fc040649415bb44ee225ca4d462eaccac4fe157fa52c3522b6",
+    "matched": true,
+    "supplied": true
+  },
+  "source_files": {
+    "mistral": {
+      "actual_sha256": "41bd3a5be076f19835c6ea7fda51c58822f79f52dc3750b8111baf4342e2ea49",
+      "expected_sha256": "41bd3a5be076f19835c6ea7fda51c58822f79f52dc3750b8111baf4342e2ea49",
+      "relative_path": "mistral-attempt-001/factorial_mistral-small-3.2-24b_1786506771.jsonl",
+      "size_bytes": 74609954
+    },
+    "qwen": {
+      "actual_sha256": "1eeab0add841d54d515a3f2f04949a7b374528dd175cde6ee0219e68d55ecb06",
+      "expected_sha256": "1eeab0add841d54d515a3f2f04949a7b374528dd175cde6ee0219e68d55ecb06",
+      "relative_path": "qwen-attempt-001/factorial_qwen3.6-27b_1786479103.jsonl",
+      "size_bytes": 74854265
+    }
+  },
+  "validation": {
+    "response_matches_ledger": true,
+    "source_hashes_match_frozen_manifest": true,
+    "verified_episode_ledger_hashes": 3840,
+    "verified_full_prompt_hashes": 7890
+  }
+}

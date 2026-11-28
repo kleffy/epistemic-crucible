@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Arm & Queries & Post-ID & Identified & Consistent & Unresolved & First red \\
+\midrule
+Qwen & N & 1.656 & 1 & 381/384 & 381/381 & 3 & 123/381 \\
+Qwen & $C_A$ & 0.000 & 0 & 0/384 & -- & 384 & -- \\
+Qwen & $C_B$ & 0.000 & 0 & 0/384 & -- & 384 & -- \\
+Qwen & $M_A$ & 1.622 & 0 & 373/384 & 373/373 & 0 & 126/375 \\
+Qwen & $M_B$ & 1.667 & 0 & 384/384 & 384/384 & 0 & 117/384 \\
+Mistral & N & 2.250 & 224 & 384/384 & 384/384 & 0 & 126/384 \\
+Mistral & $C_A$ & 0.000 & 0 & 0/384 & -- & 384 & -- \\
+Mistral & $C_B$ & 0.000 & 0 & 0/384 & -- & 384 & -- \\
+Mistral & $M_A$ & 1.672 & 12 & 374/384 & 374/374 & 10 & 111/384 \\
+Mistral & $M_B$ & 1.680 & 5 & 384/384 & 384/384 & 0 & 120/384 \\
+\bottomrule
+\end{tabular}
+\caption{Post hoc evidence-use audit of all 384 episodes per arm. Queries is the
+mean number of distinct detector queries per episode. Post-ID counts queries
+issued after unique identification. Identified reports unique
+identification before commitment; Consistent is correct use of identified
+evidence among commitments where that field is defined. Unresolved counts
+commitments before unique identification. First red counts first queries to red
+among queried episodes. A dash denotes a zero denominator.}
+\label{tab:evidence-audit}
+\end{table}
