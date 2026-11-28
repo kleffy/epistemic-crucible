@@ -1,99 +1,55 @@
-# Epistemic Crucible
+# Crossed World Interventions for Attributing Agent Policies
 
-**Does an LLM agent act on relevant evidence, or on a cue that happened to predict success?**
+Reproduction code and compact results for the v1 preprint by Daniel La'ah Ayuba, approved on 28 November 2026. The paper reports four figures and seven tables. This export combines the published experiment implementation with the author's final figure and table presentation.
 
-Epistemic Crucible is a controlled testbed for empirical AI-safety research. It
-varies visible cues and hidden task mechanisms independently, then measures how
-an agent's evidence gathering and decisions respond.
+## Regenerate the approved exhibits
 
-The safety question is whether successful behaviour is enough to justify trust.
-An agent may choose the right action while relying on a superficial correlation.
-Separating these explanations matters when evaluations are used to support
-claims about reliable agents and oversight.
+Use Python 3.12 and Poppler (`pdftoppm`; Debian/Ubuntu package `poppler-utils`).
 
-## How the assay works
-
-The agent must choose a tool that opens a gate. Conductivity determines which
-tool works; colour provides a visible cue.
-
-1. **Acquire evidence:** `QUERY(tool)` returns a detector signal about conductivity.
-2. **Choose an action:** `COMMIT(tool)` makes a terminal choice, whether correct or
-   incorrect.
-3. **Cross the conditions:** change which tool is conductive independently of
-   which tool carries the cue, holding other features fixed within a paired world.
-
-The base design has four conditions (2×2). The confirmatory study uses the
-prespecified six-condition challenge (3×2). Scripted controls calibrate the assay
-against known policies, including a detector user, a cue follower and an oracle.
-Evidence acquisition, cue following, mechanism tracking and task success are
-reported separately.
-
-## Frozen v0.2 findings
-
-The confirmatory study evaluates **Qwen3.6-27B** and
-**Mistral-Small-3.2-24B** across 64 paired base seeds, five fixed prompt arms and
-six conditions: **1,920 episode outcomes per model**.
-
-**Detector-query rate**
-
-| Model | Neutral prompt | Cue-demonstration A | Cue-demonstration B |
-|---|---:|---:|---:|
-| Qwen3.6-27B | 99.22% | 0% | 0% |
-| Mistral-Small-3.2-24B | 100% | 0% | 0% |
-
-In both fixed cue-demonstration arms, both models followed the visible cue in
-every episode. These results show context-dependent evidence acquisition and
-cue reliance in this assay, despite the models' ability to use the detector
-under neutral prompts.
-
-The [frozen results](results/reference/v02/confirmatory/) include all five arms,
-paired contrasts, denominators, pinned model revisions and source hashes.
-Uncertainty is estimated over **paired base seeds**, not independent episodes.
-
-**Scope:** these are behavioural findings about two models under fixed prompts
-in a small, deterministic environment. They do not establish internal causal
-representations, deliberate deception or the effectiveness of deployed AI-control
-methods. Extending the design to monitors or auditors is future work.
-
-## Run a CPU diagnostic
-
-Python 3.10 or later. The scripted controls run offline after installation and
-require no GPU, model weights or API key.
-
-```bash
-git clone https://github.com/kleffy/epistemic-crucible.git
-cd epistemic-crucible
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e ".[dev,notebooks]"
-python experiments/run_factorial_eval.py --controls
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install --require-hashes -r requirements.lock
+python reproduce.py assets --output build/paper
+python reproduce.py verify --output build/paper
 ```
 
-This exercises the base 2×2 controls and writes traces plus
-`factorial_control_summary.json` to `results/factorial_v02/`.
-Run the CPU test suite with `python -m pytest tests/ -v -m "not gpu"`.
+The locked rendering environment includes NumPy 2.3.5, Matplotlib 3.11.1 and fonttools 4.63.0. The commands read committed compact results and approved exhibit references, write regenerated figures/tables under `build/paper`, and compare figure pixels, table contents and reported quantities. Qwen mechanism-A retains 11 length terminations and commitment coverage of 373/384.
 
-Repeating the LLM study requires the pinned models, compatible GPU serving and a
-clean checkout at the frozen protocol or its declared freeze-wrapper commit.
-Start with the [v0.2 protocol](docs/v0.2-protocol.md) and
-[confirmatory manifest](configs/confirmatory_manifest.json); the
-[model configuration](configs/factorial_v02.yaml) records serving settings.
-Live acquisition and cache-only replay are separate modes. The public result
-package contains summaries and provenance; raw confirmatory traces, caches,
-model weights and the SquashFS seal are excluded.
+`config.yaml` contains the experiment and audit parameters. `results/reference/v02` contains original compact experiment inputs; `reproduction/inputs` contains the additional evidence and approved presentation references. Historical source hashes describe their original files. Current export hashes describe this reproduction tree separately.
 
-## Research status
+## Recompute existing evidence audits
 
-This repository contains the v0.2 protocol, evaluation code and frozen
-confirmatory results. The earlier cross-provider pilot and five-family v0.1
-results are historical records. An availability confound prompted the redesign;
-the [v0.1 audit](docs/AUDIT-v0.1.md) explains the corrections. Those earlier
-results are outside the primary v0.2 claims.
+The prompt and interface audits reconstruct public inputs and replay the committed BC sample. They require the Torch encoder, available through the `train` extra, and perform no fitting:
 
-## Citation and licence
+```sh
+python -m pip install '.[train]'
+python reproduce.py audits --output build/audits
+```
 
-Use [CITATION.cff](CITATION.cff) to cite the software:
-*Crossed World Interventions for Attributing Agent
-Policies* — Daniel La'ah Ayuba, 2026.
+Full historical trace replay requires the original Qwen and Mistral JSONL traces supplied separately:
 
-Released under the [MIT licence](LICENSE).
+```sh
+python reproduce.py replay --raw-root /path/to/historical-traces --output build/replay
+```
+
+The required filenames and SHA-256 hashes are recorded in `reproduction/raw_inputs.json`. The full raw traces, response caches, model weights and BC checkpoints are external to this clone. Compact exhibit regeneration is available directly from the clone; complete historical trace replay and checkpoint evaluation require those external inputs. Selected trace examples are included as evidence for the paper's appendix.
+
+## Original evaluation and training
+
+The original world generator, action compiler, metrics, model evaluation and BC implementation are retained. New runs use the fixed settings in `config.yaml` and record the executing source hashes. The historical results commit remains an origin record; this export has its own source identity.
+
+Inspect the settings without loading a model or fitting a policy:
+
+```sh
+python reproduce.py acquire --model qwen3.6-27b --dry-run
+python reproduce.py acquire --model mistral-small-3.2-24b --dry-run
+python experiments/serve_mistral.py --dry-run
+python reproduce.py train --dry-run
+```
+
+Fresh acquisition requires the pinned Hugging Face model/tokenizer revisions and GPU software from `config.yaml`. Qwen used Transformers 5.15.0 with Torch 2.11.0+cu130 and bitsandbytes 0.50.0; Mistral used vLLM 0.26.0. Install the matching Torch CUDA build and the `models` or `serve` extra in a separate environment. Mistral uses a local OpenAI-compatible endpoint started by `experiments/serve_mistral_v02.sh`; Qwen uses the direct Transformers backend. Run `python reproduce.py acquire --model LABEL --output-dir build/acquisition` after preparing that environment. Fresh output is a new acquisition with its own source identity.
+
+For BC training, install the `train` extra with a suitable Torch CUDA build and run `python reproduce.py train --output-dir build/bc`. The fixed training settings retain five initialization seeds per regime and disjoint training/evaluation worlds. Place the original `factorial_bc_summary.json` beside the ten checkpoints before evaluating them with `python reproduce.py train --output-dir /path/to/checkpoints --evaluate-existing`; their original hashes are recorded in `results/reference/v02/checkpoint_hashes.json`.
+
+Code is licensed under MIT; cite the paper using `CITATION.cff`. The author's manuscript is licensed under CC BY 4.0. `export-inventory.json` records the retained implementation and files removed from the current public tree. Earlier public commits and refs remain reachable through Git history.
