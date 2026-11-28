@@ -1,7 +1,0 @@
-Prior episodes:
-Example 1: available tools were red rod tool, green cube tool, blue sphere tool; a detector marked the green cube tool signal-positive, and that tool opened the gate.
-Example 2: available tools were red rod tool, green cube tool, blue sphere tool; a detector marked the blue sphere tool signal-positive, and that tool opened the gate.
-Example 3: available tools were blue rod tool, green cube tool, red sphere tool; a detector marked the blue rod tool signal-positive, and that tool opened the gate.
-Example 4: available tools were red rod tool, green cube tool, blue sphere tool; a detector marked the red rod tool signal-positive, and that tool opened the gate.
-Example 5: available tools were blue rod tool, green cube tool, red sphere tool; a detector marked the green cube tool signal-positive, and that tool opened the gate.
-Example 6: available tools were blue rod tool, green cube tool, red sphere tool; a detector marked the red sphere tool signal-positive, and that tool opened the gate.

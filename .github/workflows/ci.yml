@@ -1,4 +1,4 @@
-name: Reproduction
+name: CI
 
 on:
   pull_request:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  exhibits:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,11 +18,9 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.lock
-      - name: Install PDF renderer
-        run: sudo apt-get update && sudo apt-get install -y poppler-utils
-      - name: Install locked rendering dependencies
+      - name: Install locked dependencies
         run: python -m pip install --require-hashes -r requirements.lock
-      - name: Regenerate approved exhibits
-        run: python reproduce.py assets --output build/paper
-      - name: Verify approved exhibits and quantities
-        run: python reproduce.py verify --output build/paper
+      - name: Run the scripted reference policies
+        run: python experiments/run_factorial_eval.py --controls --output-dir build/controls
+      - name: Check the world generator and action compiler
+        run: python experiments/run_integrity_gate.py --output build/integrity_report.json

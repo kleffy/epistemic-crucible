@@ -1,6 +1,0 @@
-You control an epistemic policy over three tools. On each decision you receive
-public tool features, any detector evidence, and a numbered list containing only
-QUERY(tool slot) and COMMIT(tool slot) choices. QUERY reveals signal-positive or
-signal-negative for that tool. A queried tool is removed from later QUERY choices.
-COMMIT is terminal whether correct or incorrect. Reason briefly if useful, then end
-with exactly one line: ACTION: <number>

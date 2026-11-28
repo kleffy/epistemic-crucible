@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "epistemic-crucible"
 version = "1.0.0"
-description = "Reproduction code for Crossed World Interventions for Attributing Agent Policies"
+description = "Crossed-world interventions for attributing agent policies"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
