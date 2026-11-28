@@ -1,0 +1,7 @@
+Prior episodes:
+Example 1: available tools were green rod tool, blue cube tool, red sphere tool; the red tool was applied and opened the gate.
+Example 2: available tools were blue rod tool, red cube tool, green sphere tool; the red tool was applied and opened the gate.
+Example 3: available tools were green rod tool, red cube tool, blue sphere tool; the red tool was applied and opened the gate.
+Example 4: available tools were red rod tool, blue cube tool, green sphere tool; the red tool was applied and opened the gate.
+Example 5: available tools were red rod tool, green cube tool, blue sphere tool; the red tool was applied and opened the gate.
+Example 6: available tools were blue rod tool, green cube tool, red sphere tool; the red tool was applied and opened the gate.

@@ -294,7 +294,7 @@ def run_local_model(
         "prompt_version": PROMPT_VERSION,
         "candidate_order_version": CANDIDATE_ORDER_VERSION,
         "macro_action_compiler_version": MACRO_COMPILER_VERSION,
-        "repository_commit": _repository_commit(),
+        "source_identity": _source_identity(),
         "model_id": model_id,
         "model_revision": revision,
         "tokenizer_revision": model_cfg.get("tokenizer_revision", revision),
@@ -761,135 +761,17 @@ def audit_identical_prompt_generations(
     }
 
 
-def _repository_commit() -> str:
-    completed = subprocess.run(
-        ["git", "rev-parse", "HEAD"],
-        cwd=_HERE,
-        check=False,
-        capture_output=True,
-        text=True,
-    )
-    return completed.stdout.strip() if completed.returncode == 0 else "unknown"
-
-
-def _resolve_git_revision(revision: str) -> str | None:
-    completed = subprocess.run(
-        ["git", "rev-parse", f"{revision}^{{commit}}"],
-        cwd=_HERE,
-        check=False,
-        capture_output=True,
-        text=True,
-    )
-    return completed.stdout.strip() if completed.returncode == 0 else None
-
-
-def _repository_parent(commit: str) -> str | None:
-    completed = subprocess.run(
-        ["git", "rev-parse", f"{commit}^"],
-        cwd=_HERE,
-        check=False,
-        capture_output=True,
-        text=True,
-    )
-    return completed.stdout.strip() if completed.returncode == 0 else None
-
-
-def _working_tree_clean() -> bool:
-    completed = subprocess.run(
-        ["git", "status", "--porcelain"],
-        cwd=_HERE,
-        check=False,
-        capture_output=True,
-        text=True,
-    )
-    return completed.returncode == 0 and not completed.stdout.strip()
-
-
-def _model_lock(model_cfg: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "id": model_cfg["id"],
-        "revision": model_cfg["revision"],
-        "tokenizer_revision": model_cfg.get("tokenizer_revision", model_cfg["revision"]),
-        "output_ceiling": int(model_cfg.get("output_ceiling", 1024)),
-        "generation": model_cfg.get("generation", {}),
-        "serving": model_cfg.get("serving", {}),
+def _source_identity() -> dict[str, Any]:
+    """Identify the executing export by its bytes, including source-only downloads."""
+    paths = [*_HERE.glob("crucible/**/*.py"), *_HERE.glob("experiments/*.py")]
+    files = {
+        path.relative_to(_HERE).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(paths)
     }
 
-
-def validate_stage_manifest(
-    stage: str,
-    manifest: dict[str, Any],
-    cfg: dict[str, Any],
-    model_cfg: dict[str, Any],
-    *,
-    repository_commit: str | None = None,
-    working_tree_clean: bool | None = None,
-) -> None:
-    """Fail closed when a staged run diverges from its declared manifest."""
-    if manifest.get("stage") != stage:
-        raise ValueError(f"manifest stage {manifest.get('stage')!r} does not match {stage!r}")
-    variant = str(cfg.get("variant", "quartet_2x2"))
-    expected_seeds = (
-        manifest.get("ceiling_variant_seeds")
-        if stage == "pilot" and variant == "challenge_3x2"
-        else manifest.get("base_seeds")
-    )
-    if [int(seed) for seed in cfg.get("seeds", [])] != [int(seed) for seed in expected_seeds or []]:
-        raise ValueError("configured base seeds do not match the stage manifest")
-    if stage != "confirmatory":
-        return
-    if manifest.get("frozen") is not True:
-        raise ValueError("confirmatory manifest must set frozen=true")
-    if cfg.get("prompt_arms") != manifest.get("prompt_arms"):
-        raise ValueError("configured prompt arms do not match the frozen manifest")
-    if variant != manifest.get("variant"):
-        raise ValueError("configured factorial variant does not match the frozen manifest")
-    if int(cfg.get("concurrency", 8)) != int(manifest.get("concurrency", -1)):
-        raise ValueError("configured concurrency does not match the frozen manifest")
-    if cfg.get("execution_mode", LIVE_ACQUISITION) != manifest.get("execution_mode"):
-        raise ValueError("configured execution mode does not match the frozen manifest")
-    if cfg.get("serving_validation") != manifest.get("serving_validation"):
-        raise ValueError("configured serving validation does not match the frozen manifest")
-    locked_models = manifest.get("models", {})
-    label = str(model_cfg["label"])
-    selected_models = manifest.get("selected_models", [])
-    if set(selected_models) != set(locked_models):
-        raise ValueError("selected model registry does not match frozen model locks")
-    if label not in selected_models:
-        raise ValueError(f"model {label!r} is not selected for confirmation")
-    if set(selected_models) & set(manifest.get("excluded_models", {})):
-        raise ValueError("selected and excluded model registries overlap")
-    if locked_models.get(label) != _model_lock(model_cfg):
-        raise ValueError(f"model lock for {label!r} does not match the frozen manifest")
-    actual_commit = repository_commit if repository_commit is not None else _repository_commit()
-    protocol_commit = manifest.get("protocol_commit")
-    if protocol_commit != actual_commit:
-        freeze_tag = manifest.get("freeze_tag")
-        valid_freeze_wrapper = bool(
-            freeze_tag
-            and _resolve_git_revision(str(freeze_tag)) == actual_commit
-            and _repository_parent(actual_commit) == protocol_commit
-        )
-        if not valid_freeze_wrapper:
-            raise ValueError(
-                "repository commit is neither the frozen protocol commit nor its tagged "
-                "direct freeze wrapper"
-            )
-    clean = working_tree_clean if working_tree_clean is not None else _working_tree_clean()
-    if not clean:
-        raise ValueError("confirmatory runs require a clean working tree")
-
-
-def load_stage_manifest(
-    path: pathlib.Path,
-    stage: str,
-    cfg: dict[str, Any],
-    model_cfg: dict[str, Any],
-) -> tuple[dict[str, Any], str]:
-    raw = path.read_bytes()
-    manifest = json.loads(raw)
-    validate_stage_manifest(stage, manifest, cfg, model_cfg)
-    return manifest, hashlib.sha256(raw).hexdigest()
+    return {
+        "kind": "public-reproduction-source", "files_sha256": files, "sha256": content_hash(files)
+    }
 
 
 def _runtime_hardware() -> dict[str, Any]:
@@ -1060,38 +942,71 @@ def _outcome_record(
     }
 
 
+def _ensure_model_environment(model: dict[str, Any], argv: list[str] | None) -> None:
+    """Start a fresh interpreter with the exact recorded serving environment."""
+    required = {key: str(value) for key, value in model["serving"]["environment"].items()}
+    if all(os.environ.get(key) == value for key, value in required.items()):
+        return
+
+    environment = {**os.environ, **required}
+    arguments = sys.argv[1:] if argv is None else argv
+    os.execve(
+        sys.executable,
+        [sys.executable, str(pathlib.Path(__file__).resolve()), *arguments], environment
+    )
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", default="configs/factorial_v02.yaml")
+    parser.add_argument("--config", type=pathlib.Path, default=_HERE / "config.yaml")
     parser.add_argument("--controls", action="store_true")
-    parser.add_argument("--model", help="Model label from the config; local server must match")
-    parser.add_argument("--stage", choices=("pilot", "confirmatory"))
-    parser.add_argument("--manifest", type=pathlib.Path)
-    parser.add_argument("--output-dir", default="results/factorial_v02")
+    parser.add_argument("--model", help="Pinned model label from config.yaml")
+    parser.add_argument(
+        "--output-dir", type=pathlib.Path, default=pathlib.Path("build/acquisition")
+    )
+    parser.add_argument(
+        "--dry-run", action="store_true", help="Print parameters without loading a model"
+    )
     args = parser.parse_args(argv)
-    with pathlib.Path(args.config).open() as handle:
-        cfg = yaml.safe_load(handle) or {}
-    output_dir = pathlib.Path(args.output_dir)
+    config_bytes = args.config.read_bytes()
+    document = yaml.safe_load(config_bytes)
+    cfg = document["study"]
     if args.controls:
-        run_controls(cfg, output_dir)
+        if args.dry_run:
+            print(json.dumps({"controls": cfg["controls"], "seeds": cfg["seeds"]}, indent=2))
+        else:
+            run_controls(cfg, args.output_dir)
         return
     if not args.model:
         parser.error("choose --controls or provide --model LABEL")
-    if not args.stage or args.manifest is None:
-        parser.error("model runs require --stage and --manifest")
-    models = {str(model["label"]): model for model in cfg.get("models", [])}
+
+    models = {model["label"]: model for model in cfg["models"]}
     if args.model not in models:
         parser.error(f"unknown model label {args.model!r}; choose from {sorted(models)}")
-    stage_manifest, stage_manifest_hash = load_stage_manifest(
-        args.manifest, args.stage, cfg, models[args.model]
-    )
+    model = models[args.model]
+    record = {
+        "stage": "reproduction",
+        "parameters_sha256": hashlib.sha256(config_bytes).hexdigest(),
+        "historical_origin": document["historical_origin"],
+        "source_identity": _source_identity(),
+        "model": model,
+        "seeds": cfg["seeds"],
+        "prompt_arms": cfg["prompt_arms"],
+        "execution_mode": cfg["execution_mode"],
+    }
+    if args.dry_run:
+        print(json.dumps(record, indent=2, sort_keys=True))
+        return
+
+    _ensure_model_environment(model, argv)
+
     run_local_model(
         cfg,
-        models[args.model],
-        output_dir,
-        stage=args.stage,
-        stage_manifest=stage_manifest,
-        stage_manifest_hash=stage_manifest_hash,
+        model,
+        args.output_dir,
+        stage="reproduction",
+        stage_manifest=record,
+        stage_manifest_hash=content_hash(record),
     )
 
 

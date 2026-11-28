@@ -1,0 +1,26 @@
+{
+  "access": "Historical raw inputs are retained externally; this public clone contains compact results and selected examples.",
+  "behavior_cloning": {
+    "access": "Original checkpoints are retained outside this clone; full historical learned-policy evaluation trajectories are unavailable. Eight sample trajectories are included.",
+    "checkpoint_hashes": "results/reference/v02/checkpoint_hashes.json",
+    "training": "The original training implementation and parameters are retained; acquisition and training are separate opt-in commands."
+  },
+  "response_caches": {
+    "access": "Historical caches remain external; the exact trace files contain responses and compiled ledgers.",
+    "required_for_trace_and_layout_replay": false
+  },
+  "source_files": {
+    "mistral_summary": "9d09251552e52cd9b0199e33fc36c7c75410ad668016d4eefa257598140fa4b5",
+    "mistral_trace": "41bd3a5be076f19835c6ea7fda51c58822f79f52dc3750b8111baf4342e2ea49",
+    "qwen_summary": "7cdeb49984ebebff9799ce1828d81ee1b8dc61f860a1b7e9806c1eae098a9f07",
+    "qwen_trace": "1eeab0add841d54d515a3f2f04949a7b374528dd175cde6ee0219e68d55ecb06"
+  },
+  "trace_paths": {
+    "mistral": "mistral-attempt-001/factorial_mistral-small-3.2-24b_1786506771.jsonl",
+    "qwen": "qwen-attempt-001/factorial_qwen3.6-27b_1786479103.jsonl"
+  },
+  "trace_sizes_bytes": {
+    "mistral": 74609954,
+    "qwen": 74854265
+  }
+}
