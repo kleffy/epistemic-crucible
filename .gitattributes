@@ -1,0 +1,3 @@
+# Preserve the bytes bound by the scientific input manifests.
+reproduction/inputs/** -text
+results/reference/** -text

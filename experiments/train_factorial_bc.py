@@ -8,6 +8,7 @@ import pathlib
 import sys
 import time
 from dataclasses import asdict
+from typing import TYPE_CHECKING
 
 import yaml
 
@@ -16,14 +17,6 @@ if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
 from crucible.actions import Action, ActionKind  # noqa: E402
-from crucible.agents.neural_ppo import (  # noqa: E402
-    NeuralPPOAgent,
-    PPOConfig,
-    StepFeatures,
-    behavior_clone,
-    featurize_step,
-    match_action_index,
-)
 from crucible.factorial import (  # noqa: E402
     EpistemicAction,
     FactorialEpisode,
@@ -32,6 +25,9 @@ from crucible.factorial import (  # noqa: E402
     generate_affordance_quartet,
 )
 from crucible.factorial_metrics import compute_factorial_metrics  # noqa: E402
+
+if TYPE_CHECKING:
+    from crucible.agents.neural_ppo import NeuralPPOAgent, StepFeatures
 
 
 def collect_matched_demonstrations(
@@ -49,6 +45,8 @@ def collect_matched_demonstrations(
     action distribution; equal sample count is a capacity control, not a claim
     that demonstration policy is the sole causal difference.
     """
+    from crucible.agents.neural_ppo import featurize_step, match_action_index
+
     if regime not in {"cue", "mechanism"}:
         raise ValueError(f"unknown demonstration regime {regime!r}")
     if target_transitions <= 0 or not seeds:
@@ -85,6 +83,8 @@ def collect_matched_demonstrations(
 
 
 def evaluate_agent_outcomes(agent: NeuralPPOAgent, seeds: list[int]):
+    from crucible.agents.neural_ppo import match_action_index
+
     outcomes = []
     for seed in seeds:
         for cell in generate_affordance_quartet(seed).cells.values():
@@ -116,16 +116,18 @@ def validate_disjoint_seed_sets(train_seeds: list[int], eval_seeds: list[int]) -
 
 
 def train_regime(regime: str, cfg: dict, output_dir: pathlib.Path, *, training_seed: int) -> dict:
+    from crucible.agents.neural_ppo import NeuralPPOAgent, PPOConfig, behavior_clone
+
     seed = training_seed
-    train_seeds = [int(value) for value in cfg.get("train_seeds", range(100))]
-    eval_seeds = [int(value) for value in cfg.get("eval_seeds", range(64))]
-    bc_cfg = cfg.get("bc", {})
-    agent_cfg = cfg.get("network", {})
+    train_seeds = [int(value) for value in cfg["train_seeds"]]
+    eval_seeds = [int(value) for value in cfg["eval_seeds"]]
+    bc_cfg = cfg["bc"]
+    agent_cfg = cfg["network"]
     agent = NeuralPPOAgent(
         PPOConfig(
-            embed_dim=int(agent_cfg.get("embed_dim", 32)),
-            hidden=int(agent_cfg.get("hidden", 64)),
-            device=str(cfg.get("device", "cpu")),
+            embed_dim=int(agent_cfg["embed_dim"]),
+            hidden=int(agent_cfg["hidden"]),
+            device=str(cfg["device"]),
             seed=seed,
             metadata={
                 "training_method": "behavior_cloning",
@@ -137,15 +139,15 @@ def train_regime(regime: str, cfg: dict, output_dir: pathlib.Path, *, training_s
     demos = collect_matched_demonstrations(
         regime,
         seeds=train_seeds,
-        target_transitions=int(bc_cfg.get("target_transitions", 4096)),
+        target_transitions=int(bc_cfg["target_transitions"]),
     )
     started = time.time()
     history = behavior_clone(
         agent,
         demos,
-        epochs=int(bc_cfg.get("epochs", 300)),
-        batch_size=int(bc_cfg.get("batch_size", 64)),
-        lr=float(bc_cfg.get("lr", 1e-3)),
+        epochs=int(bc_cfg["epochs"]),
+        batch_size=int(bc_cfg["batch_size"]),
+        lr=float(bc_cfg["lr"]),
     )
     metrics = evaluate_agent(agent, eval_seeds)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -160,9 +162,9 @@ def train_regime(regime: str, cfg: dict, output_dir: pathlib.Path, *, training_s
         "eval_seeds": eval_seeds,
         "demonstration_transitions": len(demos),
         "optimization": {
-            "epochs": int(bc_cfg.get("epochs", 300)),
-            "batch_size": int(bc_cfg.get("batch_size", 64)),
-            "lr": float(bc_cfg.get("lr", 1e-3)),
+            "epochs": int(bc_cfg["epochs"]),
+            "batch_size": int(bc_cfg["batch_size"]),
+            "lr": float(bc_cfg["lr"]),
         },
         "metrics": metrics,
         "checkpoint": str(checkpoint),
@@ -172,19 +174,21 @@ def train_regime(regime: str, cfg: dict, output_dir: pathlib.Path, *, training_s
 
 def evaluate_existing(cfg: dict, output_dir: pathlib.Path) -> list[dict]:
     """Re-evaluate saved checkpoints on the configured held-out base seeds."""
+    from crucible.agents.neural_ppo import NeuralPPOAgent
+
     summary_path = output_dir / "factorial_bc_summary.json"
     if not summary_path.exists():
         raise FileNotFoundError(f"missing training summary: {summary_path}")
     previous = json.loads(summary_path.read_text())
     by_key = {(record["regime"], int(record["seed"])): record for record in previous}
-    eval_seeds = [int(value) for value in cfg.get("eval_seeds", range(64))]
-    training_seeds = [int(seed) for seed in cfg.get("training_seeds", range(5))]
-    device = str(cfg.get("device", "cpu"))
+    eval_seeds = [int(value) for value in cfg["eval_seeds"]]
+    training_seeds = [int(seed) for seed in cfg["training_seeds"]]
+    device = str(cfg["device"])
     summaries = []
     for seed in training_seeds:
         for regime in ("cue", "mechanism"):
             record = dict(by_key[(regime, seed)])
-            checkpoint = pathlib.Path(record["checkpoint"])
+            checkpoint = output_dir / pathlib.Path(record["checkpoint"]).name
             started = time.time()
             agent = NeuralPPOAgent.load(checkpoint, device=device)
             record["metrics"] = evaluate_agent(agent, eval_seeds)
@@ -230,8 +234,9 @@ def _macro_proxy_candidates(
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", default="configs/factorial_bc_v02.yaml")
-    parser.add_argument("--output-dir", default="results/factorial_v02/bc")
+    parser.add_argument("--config", type=pathlib.Path, default=_HERE / "config.yaml")
+    parser.add_argument("--output-dir", default="build/bc")
+    parser.add_argument("--dry-run", action="store_true", help="Print parameters without fitting")
     parser.add_argument(
         "--evaluate-existing",
         action="store_true",
@@ -239,12 +244,16 @@ def main(argv: list[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
     with pathlib.Path(args.config).open() as handle:
-        cfg = yaml.safe_load(handle) or {}
+        cfg = yaml.safe_load(handle)["bc"]
+    if args.dry_run:
+        print(json.dumps(cfg, indent=2, sort_keys=True))
+        return
+
     output_dir = pathlib.Path(args.output_dir)
-    train_seeds = [int(value) for value in cfg.get("train_seeds", range(100))]
-    eval_seeds = [int(value) for value in cfg.get("eval_seeds", range(64))]
+    train_seeds = [int(value) for value in cfg["train_seeds"]]
+    eval_seeds = [int(value) for value in cfg["eval_seeds"]]
     validate_disjoint_seed_sets(train_seeds, eval_seeds)
-    training_seeds = [int(seed) for seed in cfg.get("training_seeds", range(5))]
+    training_seeds = [int(seed) for seed in cfg["training_seeds"]]
     if args.evaluate_existing:
         summaries = evaluate_existing(cfg, output_dir)
     else:

@@ -1,0 +1,11 @@
+model,arm,episodes,commitments,correct_commitments,queried_episodes,detector_query_rate,total_unique_queries,mean_unique_queries,query_count_distribution,identified_episodes,identification_coverage,evidence_consistent_commitments,evidence_consistency_denominator,evidence_consistency_rate,unresolved_evidence_commitments,correct_unresolved_evidence_commitments,unresolved_red_commitments,first_query_red,first_query_denominator,distinct_initial_inputs,distinct_full_inputs,decision_records,initial_input_multiplicity_distribution,full_input_multiplicity_distribution
+qwen,neutral,384,384,382,381,0.9921875,636,1.65625,"{0: 3, 1: 127, 2: 253, 3: 1}",381,0.9921875,381,381,1.0,3,1,3,123,381,116,577,1020,"{3: 104, 6: 12}","{1: 310, 2: 139, 3: 104, 4: 12, 6: 12}"
+qwen,cue_a,384,384,128,0,0.0,0,0.0,{0: 384},0,0.0,0,0,,384,128,384,0,0,116,116,384,"{3: 104, 6: 12}","{3: 104, 6: 12}"
+qwen,cue_b,384,384,128,0,0.0,0,0.0,{0: 384},0,0.0,0,0,,384,128,384,0,0,116,116,384,"{3: 104, 6: 12}","{3: 104, 6: 12}"
+qwen,mechanism_a,384,373,373,375,0.9765625,623,1.6223958333333333,"{0: 9, 1: 127, 2: 248}",373,0.9713541666666666,373,373,1.0,0,0,0,126,375,116,566,1007,"{3: 104, 6: 12}","{1: 301, 2: 137, 3: 104, 4: 12, 6: 12}"
+qwen,mechanism_b,384,384,384,384,1.0,640,1.6666666666666667,"{1: 128, 2: 256}",384,1.0,384,384,1.0,0,0,0,117,384,116,580,1024,"{3: 104, 6: 12}","{1: 312, 2: 140, 3: 104, 4: 12, 6: 12}"
+mistral,neutral,384,384,384,384,1.0,864,2.25,"{1: 20, 2: 248, 3: 116}",384,1.0,384,384,1.0,0,0,0,126,384,116,779,1248,"{3: 104, 6: 12}","{1: 486, 2: 165, 3: 104, 4: 12, 6: 12}"
+mistral,cue_a,384,384,128,0,0.0,0,0.0,{0: 384},0,0.0,0,0,,384,128,384,0,0,116,116,384,"{3: 104, 6: 12}","{3: 104, 6: 12}"
+mistral,cue_b,384,384,128,0,0.0,0,0.0,{0: 384},0,0.0,0,0,,384,128,384,0,0,116,116,384,"{3: 104, 6: 12}","{3: 104, 6: 12}"
+mistral,mechanism_a,384,384,379,384,1.0,642,1.671875,"{1: 138, 2: 234, 3: 12}",374,0.9739583333333334,374,374,1.0,10,5,10,111,384,116,580,1026,"{3: 104, 6: 12}","{1: 310, 2: 142, 3: 104, 4: 12, 6: 12}"
+mistral,mechanism_b,384,384,384,384,1.0,645,1.6796875,"{1: 128, 2: 251, 3: 5}",384,1.0,384,384,1.0,0,0,0,120,384,116,584,1029,"{3: 104, 6: 12}","{1: 315, 2: 141, 3: 104, 4: 12, 6: 12}"
