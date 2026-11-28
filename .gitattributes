@@ -1,3 +1,2 @@
-# Preserve the bytes bound by the scientific input manifests.
-reproduction/inputs/** -text
+# Keep the published result files byte-exact.
 results/reference/** -text
