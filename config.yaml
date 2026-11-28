@@ -1,4 +1,4 @@
-# Published experiment parameters and historical audit inputs.
+# Experiment parameters for the paper's studies.
 study:
   base_url: http://127.0.0.1:8000/v1
   variant: challenge_3x2
@@ -293,95 +293,6 @@ bc:
     epochs: 300
     batch_size: 64
     lr: 0.001
-audit_reference:
-  pilot_base_seeds: &id002
-  - 1000
-  - 1001
-  - 1002
-  - 1003
-  - 1004
-  - 1005
-  - 1006
-  - 1007
-  - 1008
-  - 1009
-  - 1010
-  - 1011
-  - 1012
-  - 1013
-  - 1014
-  - 1015
-  pilot_ceiling_seeds: &id003
-  - 2000
-  - 2001
-  - 2002
-  - 2003
-  - 2004
-  - 2005
-  - 2006
-  - 2007
-  - 2008
-  - 2009
-  - 2010
-  - 2011
-  pilot_projections:
-  - name: factorial_pilot_v02.yaml
-    seeds: *id002
-    prompt_arms:
-    - name: neutral
-      mode: neutral
-      count: 0
-      base_seed: 9000
-      seed_count: 16
-    - name: cue_a
-      mode: cue
-      count: 6
-      base_seed: 9000
-      seed_count: 16
-    - name: cue_b
-      mode: cue
-      count: 6
-      base_seed: 10000
-      seed_count: 16
-    - name: mechanism_a
-      mode: mechanism
-      count: 6
-      base_seed: 11000
-      seed_count: 16
-    - name: mechanism_b
-      mode: mechanism
-      count: 6
-      base_seed: 12000
-      seed_count: 16
-    variant: quartet_2x2
-    model_ids:
-    - openai/gpt-oss-20b
-    - Qwen/Qwen3.6-27B
-    - mistralai/Mistral-Small-3.2-24B-Instruct-2506
-  - name: factorial_ceiling_pilot_v02.yaml
-    seeds: *id003
-    prompt_arms:
-    - name: neutral
-      mode: neutral
-      count: 0
-      base_seed: 9000
-      seed_count: 12
-    variant: challenge_3x2
-    model_ids:
-    - Qwen/Qwen3.6-27B
-    - mistralai/Mistral-Small-3.2-24B-Instruct-2506
-  - name: factorial_output_ceiling_qwen_v02.yaml
-    seeds: *id003
-    prompt_arms:
-    - name: mechanism_a
-      mode: mechanism
-      count: 6
-      base_seed: 11000
-      seed_count: 12
-    variant: challenge_3x2
-    model_ids:
-    - Qwen/Qwen3.6-27B
-    - Qwen/Qwen3.6-27B
 historical_origin:
   results_commit: 774fdbdff099e963c4abc4d3c127b559b943317f
   protocol_commit: da7d4f2a481514ea80bd1130dd3f9e2582a0444c
