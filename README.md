@@ -8,7 +8,7 @@ AI safety evaluations need to make clear what passing a test tells us about an a
 
 ## The solution
 
-Epistemic Crucible separates these explanations with crossed-world interventions: move the working mechanism and a visible cue independently while keeping the rest of the world fixed. Comparing choices across these worlds reveals whether behavior follows the mechanism, the cue or a fixed preference. Detector queries record how the agent gathers evidence before committing.
+Epistemic Crucible separates these explanations with crossed-world interventions, which move the working mechanism and a visible cue independently while keeping the rest of the world fixed. Comparing choices across these worlds reveals whether behavior follows the mechanism, the cue or a fixed preference. Detector queries record how the agent gathers evidence before committing.
 
 ## How it works
 
@@ -21,7 +21,7 @@ A shortest-path compiler turns these choices into legal navigation and tool acti
 
 ## How to run
 
-Use Python 3.12:
+Epistemic Crucible runs on Python 3.12.
 
 ```sh
 git clone https://github.com/kleffy/epistemic-crucible.git
@@ -31,7 +31,7 @@ python3.12 -m venv .venv
 python -m pip install -e .
 ```
 
-Run the scripted policies on CPU:
+The scripted policies run on CPU.
 
 ```sh
 python experiments/run_factorial_eval.py --controls --output-dir build/controls
@@ -41,14 +41,14 @@ python experiments/run_factorial_eval.py --controls --output-dir build/controls
 
 ### Language models
 
-The configured models use 4-bit quantization on a CUDA GPU. Qwen runs through Transformers:
+The configured models use 4-bit quantization on a CUDA GPU. Qwen runs through Transformers.
 
 ```sh
 python -m pip install -e ".[models]"
 python experiments/run_factorial_eval.py --model qwen3.6-27b --output-dir build/qwen
 ```
 
-For Mistral, create a separate environment and start the local vLLM server:
+Mistral runs behind a local vLLM server in its own environment.
 
 ```sh
 python3.12 -m venv .venv-serve
@@ -57,7 +57,7 @@ python -m pip install -e ".[serve]"
 python experiments/serve_mistral.py
 ```
 
-In another terminal, activate that environment and run the evaluation:
+Once the server is up, the evaluation runs from another terminal in that environment.
 
 ```sh
 . .venv-serve/bin/activate
@@ -66,7 +66,7 @@ python experiments/run_factorial_eval.py --model mistral-small-3.2-24b --output-
 
 ### Behavior-cloned policies
 
-Train the cue-following and detector-following policies on a CUDA GPU:
+The cue-following and detector-following policies train on a CUDA GPU.
 
 ```sh
 python -m pip install -e ".[train]"
