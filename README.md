@@ -1,14 +1,14 @@
 # Epistemic Crucible
 
-An environment for measuring how agents gather information and choose actions.
+An evaluation environment for testing how tool-using agents gather evidence and choose actions.
 
 ## The problem
 
-When the tool that opens a gate is also red, success can come from testing the tools, following color or repeating a favorite action. A task score cannot distinguish these policies while they make the same choice. Interactive agents can also gather information before acting, so their behavior depends on both what they learn and how they use it.
+AI safety evaluations need to make clear what passing a test tells us about an agent. When the tool that opens a gate is also red, success can come from testing the tools, following color or repeating a favorite action. These policies look alike until the mechanism and the cue come apart.
 
 ## The solution
 
-Crossed-world interventions move the working mechanism and a visible cue independently while keeping the rest of the world fixed. Comparing an agent's choices across these changes reveals whether its behavior follows the mechanism, the cue or a fixed preference. Detector queries record how it gathers evidence before committing.
+Epistemic Crucible separates these explanations with crossed-world interventions: move the working mechanism and a visible cue independently while keeping the rest of the world fixed. Comparing choices across these worlds reveals whether behavior follows the mechanism, the cue or a fixed preference. Detector queries record how the agent gathers evidence before committing.
 
 ## How it works
 
